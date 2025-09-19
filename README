@@ -1,0 +1,33 @@
+# 🚀 Backend - Desafio Fullstack
+
+API desenvolvida em **Node.js + Express + MongoDB** para gerenciamento de usuários e produtos com autenticação e controle de permissões.
+
+---
+
+## 📚 Tecnologias
+
+- Node.js + Express
+- MongoDB + Mongoose
+- JWT (JSON Web Token) para autenticação
+- Bcrypt para hashing de senhas
+- Dotenv para variáveis de ambiente
+- Morgan e CORS
+
+---
+
+## ⚙️ Funcionalidades
+
+- **Autenticação**
+  - Registro e login com JWT
+  - `analista` → cadastra e lista produtos  
+  - `supervisor` → cadastra, lista, edita e remove produtos  
+  - `admin` → cria usuários e altera roles  
+
+- **Produtos**
+  - Cadastro com: nome, descrição, preço, quantidade, usuário que criou e data de criação
+  - API somente leitura em `/api/produtos` (GET com token)
+
+---
+
+## 📂 Estrutura de Pastas
+
