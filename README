@@ -1,33 +1,130 @@
-# 🚀 Backend - Desafio Fullstack
+🚀 Backend - Desafio Fullstack
 
-API desenvolvida em **Node.js + Express + MongoDB** para gerenciamento de usuários e produtos com autenticação e controle de permissões.
+API desenvolvida em Node.js + Express + MongoDB para gerenciamento de usuários e produtos, com autenticação JWT e controle de permissões baseado em roles.
 
----
+📚 Tecnologias Utilizadas
 
-## 📚 Tecnologias
+Node.js + Express → servidor e rotas
 
-- Node.js + Express
-- MongoDB + Mongoose
-- JWT (JSON Web Token) para autenticação
-- Bcrypt para hashing de senhas
-- Dotenv para variáveis de ambiente
-- Morgan e CORS
+MongoDB + Mongoose → banco de dados e modelagem
 
----
+JWT (JSON Web Token) → autenticação e autorização
 
-## ⚙️ Funcionalidades
+Bcrypt → hashing seguro de senhas
 
-- **Autenticação**
-  - Registro e login com JWT
-  - `analista` → cadastra e lista produtos  
-  - `supervisor` → cadastra, lista, edita e remove produtos  
-  - `admin` → cria usuários e altera roles  
+Dotenv → gerenciamento de variáveis de ambiente
 
-- **Produtos**
-  - Cadastro com: nome, descrição, preço, quantidade, usuário que criou e data de criação
-  - API somente leitura em `/api/produtos` (GET com token)
+Morgan e CORS → logs de requisições e controle de acesso
 
----
+⚙️ Funcionalidades
+👤 Usuários & Autenticação
 
-## 📂 Estrutura de Pastas
+Registro e login de usuários com geração de token JWT.
 
+Roles de acesso:
+
+analista → cadastra e lista produtos
+
+supervisor → cadastra, lista, edita e remove produtos
+
+admin → cria usuários e altera roles de outros usuários
+
+Criação automática de um usuário admin padrão a partir do arquivo .env.
+
+📦 Produtos
+
+CRUD completo: criar, listar, buscar por ID, atualizar e remover.
+
+Cada produto contém:
+
+nome, descrição, preço, quantidade, usuário criador e data de criação.
+
+API somente leitura em /api/produtos (GET com token).
+
+📂 Estrutura de Pastas
+backend/
+ ├── src/
+ │   ├── config/        # conexão com banco de dados
+ │   ├── controllers/   # regras de negócio (auth, users, products)
+ │   ├── middlewares/   # validações de auth e roles
+ │   ├── models/        # schemas Mongoose
+ │   ├── routes/        # rotas organizadas por recurso
+ │   └── server.js      # inicialização do app
+ ├── .env               # variáveis de ambiente
+ ├── package.json
+ └── README.md
+
+🔑 Variáveis de Ambiente (.env)
+PORT=4000
+MONGO_URI=mongodb+srv://<user>:<senha>@cluster0.mongodb.net/desafio_fullstack
+JWT_SECRET=uma_chave_bem_secreta_aqui
+
+# Usuário admin padrão
+ADMIN_NAME=Admin
+ADMIN_EMAIL=admin@admin.com
+ADMIN_PASSWORD=admin123
+
+▶️ Como Rodar o Projeto
+
+Clonar o repositório
+
+git clone <url>
+cd backend
+
+
+Instalar dependências
+
+npm install
+
+
+Rodar em desenvolvimento
+
+npm run dev
+
+
+Backend disponível em:
+
+http://localhost:4000
+
+📌 Rotas Principais
+Autenticação
+
+POST /auth/register → registra novo usuário
+
+POST /auth/login → login e retorno de token
+
+GET /auth/me → informações do usuário logado
+
+Produtos
+
+POST /products → criar produto (analista, supervisor, admin)
+
+GET /products → listar produtos com filtro opcional ?q=
+
+GET /products/:id → buscar produto por ID
+
+PUT /products/:id → atualizar produto (supervisor, admin)
+
+DELETE /products/:id → remover produto (supervisor, admin)
+
+Usuários (Admin)
+
+GET /users → listar usuários
+
+PATCH /users/:id/role → alterar role de usuário
+
+API Pública
+
+GET /api/produtos → listar produtos (somente leitura, autenticado)
+
+✅ Testes no Thunder Client / Postman
+
+Registrar usuário → recebe token JWT
+
+Login → retorna token e role
+
+Usar token em Bearer Auth para criar e listar produtos
+
+Promover usuário a supervisor para testar edição e remoção
+
+Criar múltiplos produtos e listar no endpoint público
